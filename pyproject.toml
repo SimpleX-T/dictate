@@ -1,0 +1,29 @@
+[project]
+name = "dictate"
+version = "0.1.0"
+description = "Local, streaming push-to-dictate for Linux (Wayland/X11)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "faster-whisper>=1.2.1",
+    "numpy>=2.5.5",
+    "sherpa-onnx>=2.0.3",
+]
+
+[project.scripts]
+dictate = "dictate.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project.optional-dependencies]
+train = ["torch>=2.5", "transformers>=4.46", "peft>=0.13", "soundfile"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

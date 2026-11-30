@@ -1,0 +1,32 @@
+# ~/.config/dictate/config.toml  — then: systemctl --user restart dictate
+hotkey = "rightctrl"      # hold to talk, release to insert; Esc cancels. Taps / Ctrl+V never start it
+                          # rightctrl | rightalt | capslock | menu | f13..f16 | "" to disable
+hold_threshold = 0.5      # seconds to hold before dictation starts (raise it if it triggers by accident)
+tap_handsfree = false     # true = tap to start hands-free, tap again to insert
+overlay_position = "bottom"   # bottom | top
+overlay_margin = 36
+mode = "overlay"          # "overlay": live panel, pasted at once on stop | "stream": type as you talk
+model = "parakeet"        # or "moonshine" (2x faster, ~half the RAM, less accurate)
+threads = 4
+
+# overlay mode
+block_seconds = 8.0       # phrases are merged into blocks this long and decoded together (accuracy)
+clean_fillers = true      # drop um/uh and stutters like "a a a"
+insert_keys = "shift+insert"  # shift+insert | ctrl+v | ctrl+shift+v | type
+restore_clipboard = true  # put your previous clipboard text back after pasting
+stop_tail = 0.3           # keep listening this long after you press stop
+
+# voice detection
+min_silence = 0.5         # pause (s) that ends a phrase
+max_phrase = 15.0
+partial_interval = 0.5    # seconds between live re-decodes
+
+# stream mode
+stream_words = true
+key_delay_ms = 3          # raise to 8-12 if an app drops characters
+key_hold_ms = 3
+
+log_transcripts = false   # true = write what you dictate to journalctl (debugging only)
+trailing_space = true
+sounds = true
+device = ""               # parecord source; empty = default mic (pactl list sources short)
